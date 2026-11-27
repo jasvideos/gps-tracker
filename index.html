@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>GPS Tracker Android</title>
+  <title>GPS Tracker Android - Rastreamento ao Vivo</title>
   
   <!-- PWA Meta Tags -->
   <link rel="manifest" href="./manifest.json" />
@@ -30,6 +30,7 @@
       --danger: #EF4444;
       --warning: #EAB308;
       --blue: #0284C7;
+      --purple: #8B5CF6;
     }
 
     * {
@@ -56,10 +57,12 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 16px;
+      padding: 10px 14px;
       background: var(--bg-dark);
       border-bottom: 1px solid var(--card-border);
       z-index: 1000;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
     .brand {
@@ -69,15 +72,14 @@
     }
 
     .brand-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
       border: 1.5px solid var(--android-green);
       background: rgba(61, 220, 132, 0.15);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 20px;
       overflow: hidden;
     }
 
@@ -88,7 +90,7 @@
     }
 
     .brand-title {
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 800;
       letter-spacing: 0.3px;
     }
@@ -99,7 +101,7 @@
       gap: 6px;
       font-size: 11px;
       color: var(--text-muted);
-      margin-top: 2px;
+      margin-top: 1px;
     }
 
     .status-dot {
@@ -115,8 +117,14 @@
       box-shadow: 0 0 8px var(--android-green);
     }
 
+    .status-dot.remote-active {
+      background: #00E5FF;
+      box-shadow: 0 0 8px #00E5FF;
+    }
+
     .top-actions {
       display: flex;
+      align-items: center;
       gap: 8px;
     }
 
@@ -124,39 +132,137 @@
       background: var(--card-bg);
       border: 1px solid var(--card-border);
       color: var(--text-main);
-      padding: 8px 12px;
-      border-radius: 12px;
-      font-size: 13px;
+      padding: 7px 11px;
+      border-radius: 10px;
+      font-size: 12px;
       font-weight: 600;
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
 
     .icon-btn:active {
       transform: scale(0.96);
     }
 
-    /* Banner de Instalação no Android */
-    .install-banner {
-      display: none;
-      background: linear-gradient(90deg, #164e63, #065f46);
-      padding: 10px 16px;
+    .icon-btn.primary {
+      background: var(--android-green);
+      color: var(--android-dark-green);
+      border-color: var(--android-green);
+    }
+
+    .icon-btn.monitor-mode {
+      background: var(--purple);
+      color: #FFFFFF;
+      border-color: var(--purple);
+    }
+
+    /* Barra de Rastreamento Remoto */
+    .remote-bar {
+      background: #0B1E33;
+      border-bottom: 1px solid #1E3A5F;
+      padding: 8px 14px;
+      display: flex;
       align-items: center;
       justify-content: space-between;
-      border-bottom: 1px solid var(--android-green);
-      animation: slideDown 0.4s ease-out;
+      font-size: 12px;
+      z-index: 999;
+    }
+
+    .remote-id-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .remote-badge {
+      background: #1E293B;
+      color: #38BDF8;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-weight: 800;
+      font-family: monospace;
+      font-size: 13px;
+      border: 1px solid #334155;
+      cursor: pointer;
+    }
+
+    .btn-toggle-broadcast {
+      padding: 5px 12px;
+      border-radius: 8px;
+      border: none;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-broadcast-off {
+      background: #334155;
+      color: var(--text-main);
+    }
+
+    .btn-broadcast-on {
+      background: #00E5FF;
+      color: #032030;
+      box-shadow: 0 0 10px rgba(0, 229, 255, 0.4);
+    }
+
+    .btn-share-link {
+      background: #1E293B;
+      color: #F8FAFC;
+      border: 1px solid #334155;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Banner Modo Monitor (quando visualizando remotamente no PC) */
+    .monitor-banner {
+      display: none;
+      background: linear-gradient(90deg, #3B0764, #1E1B4B);
+      border-bottom: 2px solid var(--purple);
+      padding: 10px 14px;
+      align-items: center;
+      justify-content: space-between;
       z-index: 1001;
     }
 
-    @keyframes slideDown {
-      from { transform: translateY(-100%); }
-      to { transform: translateY(0); }
+    .monitor-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #E9D5FF;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .monitor-last-seen {
+      font-size: 11px;
+      color: #A5B4FC;
+    }
+
+    /* Banner de Instalação PWA */
+    .install-banner {
+      display: none;
+      background: linear-gradient(90deg, #164e63, #065f46);
+      padding: 8px 14px;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--android-green);
+      z-index: 1001;
     }
 
     .install-banner-text {
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 600;
     }
 
@@ -164,9 +270,9 @@
       background: var(--android-green);
       color: var(--android-dark-green);
       border: none;
-      padding: 6px 14px;
-      border-radius: 8px;
-      font-size: 12px;
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: 11px;
       font-weight: 800;
       cursor: pointer;
     }
@@ -174,9 +280,9 @@
     /* Card de Telemetria e Velocímetro */
     .telemetry-card {
       background: var(--card-bg);
-      margin: 10px 14px 6px 14px;
-      border-radius: 18px;
-      padding: 12px 16px;
+      margin: 8px 12px 4px 12px;
+      border-radius: 16px;
+      padding: 10px 14px;
       border: 1px solid var(--card-border);
       display: flex;
       flex-direction: column;
@@ -190,7 +296,7 @@
     }
 
     .speed-number {
-      font-size: 48px;
+      font-size: 44px;
       font-weight: 900;
       color: var(--android-green);
       font-family: monospace;
@@ -210,9 +316,9 @@
       justify-content: space-around;
       align-items: center;
       background: var(--bg-dark);
-      border-radius: 12px;
-      padding: 8px 10px;
-      margin-top: 8px;
+      border-radius: 10px;
+      padding: 6px 10px;
+      margin-top: 6px;
     }
 
     .metric-col {
@@ -229,14 +335,14 @@
     }
 
     .metric-val {
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 700;
       color: var(--text-main);
     }
 
     .metric-sep {
       width: 1px;
-      height: 22px;
+      height: 20px;
       background: var(--card-border);
     }
 
@@ -244,8 +350,8 @@
     .map-container {
       flex: 1;
       position: relative;
-      margin: 6px 14px;
-      border-radius: 18px;
+      margin: 4px 12px;
+      border-radius: 16px;
       overflow: hidden;
       border: 1px solid var(--card-border);
     }
@@ -268,16 +374,16 @@
     }
 
     .fab {
-      width: 42px;
-      height: 42px;
-      border-radius: 21px;
+      width: 40px;
+      height: 40px;
+      border-radius: 20px;
       background: rgba(15, 23, 42, 0.9);
       border: 1px solid var(--card-border);
       color: var(--text-main);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 18px;
+      font-size: 17px;
       cursor: pointer;
       box-shadow: 0 4px 12px rgba(0,0,0,0.4);
     }
@@ -322,9 +428,9 @@
       100% { opacity: 1; }
     }
 
-    /* Barra Inferior de Ações */
+    /* Barra Inferior */
     .bottom-bar {
-      padding: 12px 14px;
+      padding: 10px 12px;
       background: var(--bg-dark);
       z-index: 1000;
     }
@@ -334,9 +440,9 @@
       background: var(--android-green);
       color: var(--android-dark-green);
       border: none;
-      padding: 15px;
-      border-radius: 16px;
-      font-size: 16px;
+      padding: 14px;
+      border-radius: 14px;
+      font-size: 15px;
       font-weight: 800;
       letter-spacing: 0.5px;
       cursor: pointer;
@@ -359,8 +465,8 @@
 
     .btn-sub {
       flex: 1;
-      padding: 14px;
-      border-radius: 16px;
+      padding: 13px;
+      border-radius: 14px;
       font-size: 14px;
       font-weight: 700;
       cursor: pointer;
@@ -382,7 +488,7 @@
       color: var(--android-dark-green);
     }
 
-    /* Modal de Histórico */
+    /* Modal de Histórico e Configurações */
     .modal-overlay {
       display: none;
       position: fixed;
@@ -416,12 +522,12 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 18px 20px;
+      padding: 16px 18px;
       border-bottom: 1px solid var(--card-border);
     }
 
     .modal-title {
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 700;
     }
 
@@ -429,13 +535,13 @@
       background: var(--card-bg);
       border: 1px solid var(--card-border);
       color: var(--text-main);
-      width: 32px;
-      height: 32px;
-      border-radius: 16px;
+      width: 30px;
+      height: 30px;
+      border-radius: 15px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 14px;
+      font-size: 13px;
       cursor: pointer;
     }
 
@@ -448,29 +554,23 @@
       gap: 12px;
     }
 
-    .empty-history {
-      text-align: center;
-      padding: 40px 20px;
-      color: var(--text-muted);
-    }
-
     .route-item {
       background: var(--card-bg);
       border: 1px solid var(--card-border);
-      border-radius: 16px;
-      padding: 14px;
+      border-radius: 14px;
+      padding: 12px;
     }
 
     .route-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .route-date {
       color: var(--android-green);
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
     }
 
@@ -479,8 +579,8 @@
       justify-content: space-around;
       background: var(--bg-dark);
       padding: 8px;
-      border-radius: 10px;
-      margin-bottom: 10px;
+      border-radius: 8px;
+      margin-bottom: 8px;
     }
 
     .route-buttons {
@@ -510,7 +610,7 @@
       font-size: 12px;
     }
 
-    /* Estilos do marcador Leaflet */
+    /* Estilos do Marcador Pulsante */
     .pulse-marker {
       width: 22px;
       height: 22px;
@@ -519,6 +619,10 @@
       border: 3px solid #ffffff;
       box-shadow: 0 0 16px rgba(61, 220, 132, 0.9);
       position: relative;
+    }
+    .pulse-marker.remote-marker {
+      background: #00E5FF;
+      box-shadow: 0 0 16px rgba(0, 229, 255, 0.9);
     }
     .pulse-marker::after {
       content: "";
@@ -530,6 +634,9 @@
       border-radius: 50%;
       background: rgba(61, 220, 132, 0.35);
       animation: pulseAnim 1.6s infinite ease-out;
+    }
+    .pulse-marker.remote-marker::after {
+      background: rgba(0, 229, 255, 0.35);
     }
     @keyframes pulseAnim {
       0% { transform: scale(0.4); opacity: 1; }
@@ -546,7 +653,7 @@
         <img src="./icons/icon-192.png" alt="Android GPS" />
       </div>
       <div>
-        <div class="brand-title">GPS Tracker</div>
+        <div class="brand-title" id="appTitle">GPS Tracker</div>
         <div class="gps-status">
           <div id="statusDot" class="status-dot"></div>
           <span id="statusText">Buscando satélites...</span>
@@ -554,11 +661,39 @@
       </div>
     </div>
     <div class="top-actions">
+      <button class="icon-btn" id="btnSwitchMode">
+        <span id="switchModeIcon">🖥️</span> <span id="switchModeText">Monitorar</span>
+      </button>
       <button class="icon-btn" id="btnOpenHistory">
         <span>📋</span> Rotas
       </button>
     </div>
   </header>
+
+  <!-- Barra de Transmissão Remota (Modo Rastreador / Celular) -->
+  <div id="remoteBar" class="remote-bar">
+    <div class="remote-id-group">
+      <span>ID:</span>
+      <span id="deviceIdBadge" class="remote-badge" title="Clique para alterar ID">CARRO-01</span>
+    </div>
+    <div style="display:flex; gap:6px;">
+      <button id="btnToggleBroadcast" class="btn-toggle-broadcast btn-broadcast-off">
+        <span id="broadcastIcon">📡</span> <span id="broadcastText">Ligar Transmissão</span>
+      </button>
+      <button id="btnShareLink" class="btn-share-link" title="Compartilhar link de visualização">
+        <span>🔗</span> Link
+      </button>
+    </div>
+  </div>
+
+  <!-- Banner Modo Monitor (quando visualizando remotamente pelo computador) -->
+  <div id="monitorBanner" class="monitor-banner">
+    <div class="monitor-title">
+      <span>🖥️ Rastreando ao Vivo:</span>
+      <strong id="monitoredDeviceName" style="color:#00E5FF; font-family:monospace; font-size:14px;">CARRO-01</strong>
+    </div>
+    <div class="monitor-last-seen" id="monitorLastSeen">Aguardando sinal...</div>
+  </div>
 
   <!-- Banner de Instalar no Android -->
   <div id="installBanner" class="install-banner">
@@ -607,8 +742,8 @@
     </div>
   </main>
 
-  <!-- Controles Inferiores -->
-  <footer class="bottom-bar">
+  <!-- Controles Inferiores (Modo Rastreador) -->
+  <footer id="bottomBar" class="bottom-bar">
     <button id="btnStart" class="btn-main">
       <span>▶</span> INICIAR GRAVAÇÃO
     </button>
@@ -633,82 +768,76 @@
         </div>
         <button id="btnCloseModal" class="modal-close">✕</button>
       </div>
-      <div id="historyList" class="modal-body">
-        <!-- Itens preenchidos via JS -->
-      </div>
+      <div id="historyList" class="modal-body"></div>
     </div>
   </div>
 
   <!-- Leaflet JS -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <!-- MQTT JS para comunicação em tempo real celular <-> computador -->
+  <script src="https://unpkg.com/mqtt@5.3.4/dist/mqtt.min.js"></script>
 
   <script>
-    // Registro do Service Worker para PWA
+    // Registro do Service Worker
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('./service-worker.js').catch(() => {});
     }
 
-    // Gerenciamento da Instalação do PWA
-    let deferredPrompt = null;
-    const installBanner = document.getElementById('installBanner');
-    const btnInstallPWA = document.getElementById('btnInstallPWA');
-
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      deferredPrompt = e;
-      installBanner.style.display = 'flex';
-    });
-
-    btnInstallPWA.addEventListener('click', async () => {
-      if (deferredPrompt) {
-        deferredPrompt.prompt();
-        const { outcome } = await deferredPrompt.userChoice;
-        if (outcome === 'accepted') {
-          installBanner.style.display = 'none';
-        }
-        deferredPrompt = null;
-      }
-    });
-
-    // Manter a tela ligada durante uso do GPS (Screen Wake Lock)
+    // Wake Lock
     async function requestWakeLock() {
       try {
-        if ('wakeLock' in navigator) {
-          await navigator.wakeLock.request('screen');
-        }
+        if ('wakeLock' in navigator) await navigator.wakeLock.request('screen');
       } catch (err) {}
     }
     requestWakeLock();
 
-    // Leaflet Map Setup
-    const map = L.map('map', {
-      zoomControl: false,
-      attributionControl: false
-    }).setView([-23.5505, -46.6333], 15);
+    // Identificador do Dispositivo (salvo no navegador)
+    let myDeviceId = localStorage.getItem('gps_device_id');
+    if (!myDeviceId) {
+      myDeviceId = 'GPS-' + Math.floor(1000 + Math.random() * 9000);
+      localStorage.setItem('gps_device_id', myDeviceId);
+    }
+    document.getElementById('deviceIdBadge').textContent = myDeviceId;
 
+    // Alterar ID ao clicar
+    document.getElementById('deviceIdBadge').addEventListener('click', () => {
+      const novo = prompt('Defina o identificador deste aparelho (ex: CARRO-01, MOTO-01):', myDeviceId);
+      if (novo && novo.trim().length > 0) {
+        myDeviceId = novo.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+        localStorage.setItem('gps_device_id', myDeviceId);
+        document.getElementById('deviceIdBadge').textContent = myDeviceId;
+        if (isBroadcasting) {
+          stopBroadcasting();
+          startBroadcasting();
+        }
+      }
+    });
+
+    // Detecção de Modo: 'tracker' (celular gravando) ou 'monitor' (computador assistindo)
+    const urlParams = new URLSearchParams(window.location.search);
+    const monitorTargetId = urlParams.get('monitor');
+    let currentMode = monitorTargetId ? 'monitor' : 'tracker';
+
+    // Leaflet Map Setup
+    const map = L.map('map', { zoomControl: false, attributionControl: false }).setView([-23.5505, -46.6333], 15);
     const streetLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 });
     const satLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19 });
     const darkLayer = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', { maxZoom: 19 });
-
     streetLayer.addTo(map);
-    let currentLayerIndex = 0;
-    const layers = [
-      { layer: streetLayer, icon: '🗺️' },
-      { layer: satLayer, icon: '🛰️' },
-      { layer: darkLayer, icon: '🌙' }
-    ];
 
+    let currentLayerIndex = 0;
+    const layers = [{ l: streetLayer, ic: '🗺️' }, { l: satLayer, ic: '🛰️' }, { l: darkLayer, ic: '🌙' }];
     document.getElementById('btnLayer').addEventListener('click', () => {
-      map.removeLayer(layers[currentLayerIndex].layer);
+      map.removeLayer(layers[currentLayerIndex].l);
       currentLayerIndex = (currentLayerIndex + 1) % layers.length;
-      layers[currentLayerIndex].layer.addTo(map);
-      document.getElementById('btnLayer').textContent = layers[currentLayerIndex].icon;
+      layers[currentLayerIndex].l.addTo(map);
+      document.getElementById('btnLayer').textContent = layers[currentLayerIndex].ic;
     });
 
-    let userMarker = null;
+    let liveMarker = null;
     let autoFollow = true;
     const polyline = L.polyline([], {
-      color: '#00E676',
+      color: currentMode === 'monitor' ? '#00E5FF' : '#00E676',
       weight: 6,
       opacity: 0.9,
       lineJoin: 'round',
@@ -716,26 +845,85 @@
     }).addTo(map);
 
     map.on('dragstart', () => { autoFollow = false; });
-
     document.getElementById('btnCenter').addEventListener('click', () => {
       autoFollow = true;
-      if (userMarker) {
-        map.setView(userMarker.getLatLng(), 17, { animate: true });
+      if (liveMarker) map.setView(liveMarker.getLatLng(), 17, { animate: true });
+    });
+
+    // Conexão MQTT em Tempo Real (Broker EMQX TLS/WSS)
+    const mqttClient = mqtt.connect('wss://broker.emqx.io:8084/mqtt', {
+      clientId: 'gps_' + Math.random().toString(16).substr(2, 8),
+      clean: true,
+      reconnectPeriod: 2000
+    });
+
+    mqttClient.on('connect', () => {
+      console.log('MQTT Conectado com sucesso!');
+      if (currentMode === 'monitor') {
+        const target = monitorTargetId || myDeviceId;
+        subscribeToDevice(target);
       }
     });
 
-    // Estado da Gravação
+    // -------------------------------------------------------------
+    // MODO RASTREADOR (Celular que transmite a localização)
+    // -------------------------------------------------------------
+    let isBroadcasting = false;
+    let lastBroadcastTime = 0;
+    const btnToggleBroadcast = document.getElementById('btnToggleBroadcast');
+    const broadcastIcon = document.getElementById('broadcastIcon');
+    const broadcastText = document.getElementById('broadcastText');
+
+    btnToggleBroadcast.addEventListener('click', () => {
+      if (isBroadcasting) {
+        stopBroadcasting();
+      } else {
+        startBroadcasting();
+      }
+    });
+
+    function startBroadcasting() {
+      isBroadcasting = true;
+      btnToggleBroadcast.className = 'btn-toggle-broadcast btn-broadcast-on';
+      broadcastText.textContent = 'Transmitindo';
+      broadcastIcon.textContent = '🟢';
+      document.getElementById('statusDot').className = 'status-dot remote-active';
+      document.getElementById('statusText').textContent = `Ao vivo na nuvem (${myDeviceId})`;
+      if ('vibrate' in navigator) navigator.vibrate([60, 40, 60]);
+    }
+
+    function stopBroadcasting() {
+      isBroadcasting = false;
+      btnToggleBroadcast.className = 'btn-toggle-broadcast btn-broadcast-off';
+      broadcastText.textContent = 'Ligar Transmissão';
+      broadcastIcon.textContent = '📡';
+      document.getElementById('statusDot').className = 'status-dot active';
+      document.getElementById('statusText').textContent = 'Sinal GPS Ativo';
+    }
+
+    // Compartilhar Link de Monitoramento
+    document.getElementById('btnShareLink').addEventListener('click', () => {
+      const shareUrl = `${window.location.origin}${window.location.pathname}?monitor=${myDeviceId}`;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(shareUrl).then(() => {
+          alert(`Link de monitoramento copiado com sucesso!\n\nAbra esse link no seu computador ou envie no WhatsApp para quem for acompanhar:\n${shareUrl}`);
+        });
+      } else {
+        prompt('Copie o link abaixo para abrir no computador:', shareUrl);
+      }
+    });
+
+    // Leitura GPS Nativa no Celular
+    let currentCoords = null;
     let isRecording = false;
     let isPaused = false;
     let routePoints = [];
-    let totalDistance = 0; // metros
-    let maxSpeed = 0; // m/s
-    let elapsedTime = 0; // segundos
+    let totalDistance = 0;
+    let maxSpeed = 0;
+    let elapsedTime = 0;
     let timerInterval = null;
     let lastCoords = null;
-    let currentCoords = null;
 
-    // Cálculo Haversine
     function calcDistance(c1, c2) {
       const R = 6371e3;
       const dLat = (c2.latitude - c1.latitude) * Math.PI / 180;
@@ -743,11 +931,10 @@
       const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
                 Math.cos(c1.latitude * Math.PI / 180) * Math.cos(c2.latitude * Math.PI / 180) *
                 Math.sin(dLon / 2) * Math.sin(dLon / 2);
-      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-      return R * c;
+      return R * (2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
     }
 
-    function formatDistance(m) {
+    function formatDist(m) {
       return m < 1000 ? Math.round(m) + ' m' : (m / 1000).toFixed(2) + ' km';
     }
 
@@ -757,92 +944,186 @@
       return (m < 10 ? '0' + m : m) + ':' + (sec < 10 ? '0' + sec : sec);
     }
 
-    // Rastreamento Contínuo com Geolocation API
-    if ('geolocation' in navigator) {
+    if (currentMode === 'tracker' && 'geolocation' in navigator) {
       navigator.geolocation.watchPosition(
-        (position) => {
-          const coords = position.coords;
-          currentCoords = coords;
+        (pos) => {
+          const c = pos.coords;
+          currentCoords = c;
+          const latLng = [c.latitude, c.longitude];
 
-          // Atualizar Status
-          document.getElementById('statusDot').classList.add('active');
-          document.getElementById('statusText').textContent = `GPS Ativo (±${Math.round(coords.accuracy)}m)`;
-
-          // Atualizar Marcador no Mapa
-          const latLng = [coords.latitude, coords.longitude];
-          if (!userMarker) {
+          // Marcador do usuário local
+          if (!liveMarker) {
             const icon = L.divIcon({
               className: 'pulse-container',
               html: '<div class="pulse-marker"></div>',
               iconSize: [22, 22],
               iconAnchor: [11, 11]
             });
-            userMarker = L.marker(latLng, { icon: icon }).addTo(map);
+            liveMarker = L.marker(latLng, { icon: icon }).addTo(map);
             map.setView(latLng, 16);
           } else {
-            userMarker.setLatLng(latLng);
+            liveMarker.setLatLng(latLng);
           }
 
-          if (autoFollow) {
-            map.panTo(latLng, { animate: true });
-          }
+          if (autoFollow) map.panTo(latLng, { animate: true });
 
-          // Velocidade (m/s -> km/h)
-          const speedKmh = coords.speed && coords.speed > 0 ? (coords.speed * 3.6).toFixed(1) : '0.0';
+          const speedKmh = c.speed && c.speed > 0 ? (c.speed * 3.6).toFixed(1) : '0.0';
           document.getElementById('speedVal').textContent = speedKmh;
+          document.getElementById('altVal').textContent = c.altitude ? Math.round(c.altitude) + ' m' : '--';
 
-          // Altitude
-          document.getElementById('altVal').textContent = coords.altitude ? Math.round(coords.altitude) + ' m' : '--';
+          if (!isBroadcasting) {
+            document.getElementById('statusDot').className = 'status-dot active';
+            document.getElementById('statusText').textContent = `GPS Ativo (±${Math.round(c.accuracy)}m)`;
+          }
 
-          // Gravação Ativa
+          // Gravação Local
           if (isRecording && !isPaused) {
             if (lastCoords) {
-              const dist = calcDistance(lastCoords, coords);
-              if (dist > 1.5) { // Filtrar micro trepidações
-                totalDistance += dist;
-                lastCoords = coords;
-                routePoints.push({ lat: coords.latitude, lng: coords.longitude });
+              const d = calcDistance(lastCoords, c);
+              if (d > 1.5) {
+                totalDistance += d;
+                lastCoords = c;
                 polyline.addLatLng(latLng);
-                document.getElementById('distVal').textContent = formatDistance(totalDistance);
+                document.getElementById('distVal').textContent = formatDist(totalDistance);
               }
             } else {
-              lastCoords = coords;
-              routePoints.push({ lat: coords.latitude, lng: coords.longitude });
+              lastCoords = c;
               polyline.addLatLng(latLng);
             }
+            if (c.speed && c.speed > maxSpeed) maxSpeed = c.speed;
+          }
 
-            if (coords.speed && coords.speed > maxSpeed) {
-              maxSpeed = coords.speed;
-            }
+          // Transmissão Remota via MQTT para a nuvem
+          const now = Date.now();
+          if (isBroadcasting && (now - lastBroadcastTime > 2000)) {
+            lastBroadcastTime = now;
+            const payload = JSON.stringify({
+              deviceId: myDeviceId,
+              lat: c.latitude,
+              lng: c.longitude,
+              speed: c.speed || 0,
+              altitude: c.altitude || 0,
+              accuracy: c.accuracy || 0,
+              heading: c.heading || 0,
+              timestamp: now
+            });
+            mqttClient.publish(`jasvideos/gpstracker/${myDeviceId}`, payload);
           }
         },
-        (error) => {
-          document.getElementById('statusDot').classList.remove('active');
+        (err) => {
+          document.getElementById('statusDot').className = 'status-dot';
           document.getElementById('statusText').textContent = 'Aguardando GPS...';
         },
-        {
-          enableHighAccuracy: true,
-          maximumAge: 0,
-          timeout: 10000
-        }
+        { enableHighAccuracy: true, maximumAge: 0, timeout: 10000 }
       );
-    } else {
-      alert('Geolocalização não suportada neste dispositivo.');
     }
 
-    // Controles de Gravação
+    // -------------------------------------------------------------
+    // MODO MONITOR (Visualizador Remoto no Computador)
+    // -------------------------------------------------------------
+    function subscribeToDevice(targetId) {
+      const topic = `jasvideos/gpstracker/${targetId}`;
+      mqttClient.subscribe(topic, (err) => {
+        if (!err) console.log('Subscrito ao tópico:', topic);
+      });
+    }
+
+    let remotePoints = [];
+    let remoteDistance = 0;
+    let lastRemoteCoord = null;
+    let remoteWatchTimer = null;
+
+    mqttClient.on('message', (topic, message) => {
+      try {
+        const data = JSON.parse(message.toString());
+        if (currentMode === 'monitor') {
+          handleRemoteUpdate(data);
+        }
+      } catch (e) {}
+    });
+
+    function handleRemoteUpdate(data) {
+      const latLng = [data.lat, data.lng];
+
+      // Atualizar Marcador Remoto
+      if (!liveMarker) {
+        const icon = L.divIcon({
+          className: 'pulse-container',
+          html: '<div class="pulse-marker remote-marker"></div>',
+          iconSize: [22, 22],
+          iconAnchor: [11, 11]
+        });
+        liveMarker = L.marker(latLng, { icon: icon }).addTo(map);
+        map.setView(latLng, 16);
+      } else {
+        liveMarker.setLatLng(latLng);
+      }
+
+      if (autoFollow) map.panTo(latLng, { animate: true });
+
+      // Desenhar Trilha
+      polyline.addLatLng(latLng);
+
+      // Calcular distância remota
+      if (lastRemoteCoord) {
+        const d = calcDistance(lastRemoteCoord, { latitude: data.lat, longitude: data.lng });
+        if (d > 1.5) remoteDistance += d;
+      }
+      lastRemoteCoord = { latitude: data.lat, longitude: data.lng };
+
+      // Telemetria no Monitor
+      const speedKmh = data.speed > 0 ? (data.speed * 3.6).toFixed(1) : '0.0';
+      document.getElementById('speedVal').textContent = speedKmh;
+      document.getElementById('distVal').textContent = formatDist(remoteDistance);
+      document.getElementById('altVal').textContent = data.altitude ? Math.round(data.altitude) + ' m' : '--';
+
+      document.getElementById('statusDot').className = 'status-dot remote-active';
+      document.getElementById('statusText').textContent = `🟢 Ao vivo (±${Math.round(data.accuracy)}m)`;
+      document.getElementById('monitorLastSeen').textContent = 'Sinal recebido agora mesmo';
+
+      // Alerta de inatividade
+      clearTimeout(remoteWatchTimer);
+      remoteWatchTimer = setTimeout(() => {
+        document.getElementById('monitorLastSeen').textContent = 'Aguardando novo movimento...';
+      }, 10000);
+    }
+
+    // Configurar Interface para o Modo Atual
+    if (currentMode === 'monitor') {
+      const target = monitorTargetId || myDeviceId;
+      document.getElementById('appTitle').textContent = 'Central de Monitoramento';
+      document.getElementById('remoteBar').style.display = 'none';
+      document.getElementById('monitorBanner').style.display = 'flex';
+      document.getElementById('monitoredDeviceName').textContent = target;
+      document.getElementById('bottomBar').style.display = 'none';
+      document.getElementById('switchModeIcon').textContent = '📱';
+      document.getElementById('switchModeText').textContent = 'Modo Celular';
+      document.getElementById('btnSwitchMode').className = 'icon-btn monitor-mode';
+    }
+
+    // Alternar entre Modo Celular e Modo Monitor
+    document.getElementById('btnSwitchMode').addEventListener('click', () => {
+      if (currentMode === 'tracker') {
+        const target = prompt('Digite o ID do aparelho que deseja rastrear (ex: CARRO-01):', myDeviceId);
+        if (target) {
+          window.location.search = `?monitor=${encodeURIComponent(target.trim().toUpperCase())}`;
+        }
+      } else {
+        window.location.href = window.location.pathname;
+      }
+    });
+
+    // Gravação Local (Controles)
     const btnStart = document.getElementById('btnStart');
     const recActions = document.getElementById('recActions');
     const btnPause = document.getElementById('btnPause');
     const btnSave = document.getElementById('btnSave');
     const recPill = document.getElementById('recPill');
     const recDot = document.getElementById('recDot');
-    const pauseText = document.getElementById('pauseText');
-    const pauseIcon = document.getElementById('pauseIcon');
 
     btnStart.addEventListener('click', () => {
       if (!currentCoords) {
-        alert('Aguardando sinal GPS antes de iniciar.');
+        alert('Aguardando sinal GPS antes de gravar.');
         return;
       }
       isRecording = true;
@@ -853,9 +1134,6 @@
       totalDistance = 0;
       maxSpeed = 0;
       elapsedTime = 0;
-
-      document.getElementById('distVal').textContent = '0 m';
-      document.getElementById('timerVal').textContent = '00:00';
 
       btnStart.style.display = 'none';
       recActions.style.display = 'flex';
@@ -875,27 +1153,19 @@
       if (isPaused) {
         recDot.classList.add('paused');
         document.getElementById('recText').textContent = 'GRAVAÇÃO PAUSADA';
-        pauseText.textContent = 'Continuar';
-        pauseIcon.textContent = '▶';
+        document.getElementById('pauseText').textContent = 'Continuar';
+        document.getElementById('pauseIcon').textContent = '▶';
       } else {
         recDot.classList.remove('paused');
         document.getElementById('recText').textContent = 'GRAVANDO GPS';
-        pauseText.textContent = 'Pausar';
-        pauseIcon.textContent = '⏸';
+        document.getElementById('pauseText').textContent = 'Pausar';
+        document.getElementById('pauseIcon').textContent = '⏸';
       }
     });
 
     btnSave.addEventListener('click', () => {
-      if (routePoints.length < 2) {
-        if (confirm('Trajeto muito curto. Deseja descartar?')) {
-          resetRecording();
-        }
-        return;
-      }
-
       const now = new Date();
       const dateStr = now.toLocaleDateString('pt-BR') + ' ' + now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
-
       const newRoute = {
         id: Date.now().toString(),
         date: dateStr,
@@ -904,16 +1174,11 @@
         maxSpeed: maxSpeed,
         points: routePoints
       };
-
       const routes = JSON.parse(localStorage.getItem('gps_routes') || '[]');
       routes.unshift(newRoute);
       localStorage.setItem('gps_routes', JSON.stringify(routes));
-
-      alert(`🏁 Rota salva com sucesso!\nDistância: ${formatDistance(totalDistance)}\nTempo: ${formatTime(elapsedTime)}`);
-      resetRecording();
-    });
-
-    function resetRecording() {
+      alert(`🏁 Rota salva!\nDistância: ${formatDist(totalDistance)}\nTempo: ${formatTime(elapsedTime)}`);
+      
       isRecording = false;
       isPaused = false;
       clearInterval(timerInterval);
@@ -921,7 +1186,7 @@
       recActions.style.display = 'none';
       recPill.style.display = 'none';
       polyline.setLatLngs([]);
-    }
+    });
 
     // Modal de Histórico
     const modalHistory = document.getElementById('modalHistory');
@@ -939,37 +1204,20 @@
     function renderHistory() {
       const routes = JSON.parse(localStorage.getItem('gps_routes') || '[]');
       document.getElementById('historyCount').textContent = `${routes.length} trajeto(s) salvo(s)`;
-
       if (routes.length === 0) {
-        historyList.innerHTML = `
-          <div class="empty-history">
-            <div style="font-size:36px;margin-bottom:8px;">📍</div>
-            <div style="font-weight:700;margin-bottom:4px;">Nenhuma rota gravada</div>
-            <p style="font-size:12px;">Grave um trajeto e clique em Salvar para vê-lo aqui.</p>
-          </div>
-        `;
+        historyList.innerHTML = '<div style="text-align:center;padding:30px;color:var(--text-muted);">Nenhuma rota gravada ainda.</div>';
         return;
       }
-
       historyList.innerHTML = routes.map((r) => `
         <div class="route-item">
           <div class="route-header">
             <span class="route-date">🗓️ ${r.date}</span>
-            <small style="color:var(--text-muted);font-size:11px;">${r.points.length} pontos</small>
+            <small style="color:var(--text-muted);">${r.points.length} pontos</small>
           </div>
           <div class="route-grid">
-            <div style="text-align:center;">
-              <small style="font-size:10px;color:var(--text-muted);">DISTÂNCIA</small>
-              <div style="font-weight:700;font-size:13px;">${formatDistance(r.distance)}</div>
-            </div>
-            <div style="text-align:center;">
-              <small style="font-size:10px;color:var(--text-muted);">DURAÇÃO</small>
-              <div style="font-weight:700;font-size:13px;">${formatTime(r.duration)}</div>
-            </div>
-            <div style="text-align:center;">
-              <small style="font-size:10px;color:var(--text-muted);">VEL. MÁX</small>
-              <div style="font-weight:700;font-size:13px;">${(r.maxSpeed * 3.6).toFixed(1)} km/h</div>
-            </div>
+            <div style="text-align:center;"><small style="font-size:10px;color:var(--text-muted);">DISTÂNCIA</small><div style="font-weight:700;">${formatDist(r.distance)}</div></div>
+            <div style="text-align:center;"><small style="font-size:10px;color:var(--text-muted);">TEMPO</small><div style="font-weight:700;">${formatTime(r.duration)}</div></div>
+            <div style="text-align:center;"><small style="font-size:10px;color:var(--text-muted);">VEL. MÁX</small><div style="font-weight:700;">${(r.maxSpeed * 3.6).toFixed(1)} km/h</div></div>
           </div>
           <div class="route-buttons">
             <button class="btn-view-route" onclick="viewRoute('${r.id}')">🗺️ Ver no Mapa</button>
@@ -991,13 +1239,33 @@
     };
 
     window.deleteRoute = function(id) {
-      if (confirm('Deseja excluir esta rota?')) {
+      if (confirm('Excluir esta rota?')) {
         let routes = JSON.parse(localStorage.getItem('gps_routes') || '[]');
         routes = routes.filter(r => r.id !== id);
         localStorage.setItem('gps_routes', JSON.stringify(routes));
         renderHistory();
       }
     };
+
+    // PWA Install prompt
+    let deferredPrompt = null;
+    const installBanner = document.getElementById('installBanner');
+    const btnInstallPWA = document.getElementById('btnInstallPWA');
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installBanner.style.display = 'flex';
+    });
+
+    btnInstallPWA.addEventListener('click', async () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const { outcome } = await deferredPrompt.userChoice;
+        if (outcome === 'accepted') installBanner.style.display = 'none';
+        deferredPrompt = null;
+      }
+    });
   </script>
 </body>
 </html>
