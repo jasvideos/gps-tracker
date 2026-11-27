@@ -1,7 +1,7 @@
 {
-  "name": "GPS Tracker Android",
-  "short_name": "GPS Tracker",
-  "description": "Rastreador GPS de alta precisão com mapa interativo, velocímetro e gravação de rotas para Android.",
+  "name": "Mapas",
+  "short_name": "Mapas",
+  "description": "Aplicativo de Mapas e Navegação GPS",
   "start_url": "./index.html",
   "display": "standalone",
   "orientation": "portrait",

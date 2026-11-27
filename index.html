@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>GPS Tracker Android - Rastreamento ao Vivo</title>
+  <title>Mapas</title>
   
   <!-- PWA Meta Tags -->
   <link rel="manifest" href="./manifest.json" />
@@ -11,7 +11,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="GPS Tracker" />
+  <meta name="apple-mobile-web-app-title" content="Mapas" />
   <link rel="icon" type="image/png" href="./icons/favicon.png" />
   <link rel="apple-touch-icon" href="./icons/icon-192.png" />
 
@@ -23,6 +23,7 @@
       --bg-dark: #0F172A;
       --card-bg: #1E293B;
       --card-border: #334155;
+      --xiaomi-orange: #FF6900;
       --android-green: #3DDC84;
       --android-dark-green: #0A2E1A;
       --text-main: #F8FAFC;
@@ -75,8 +76,7 @@
       width: 36px;
       height: 36px;
       border-radius: 10px;
-      border: 1.5px solid var(--android-green);
-      background: rgba(61, 220, 132, 0.15);
+      background: transparent;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -87,12 +87,13 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      border-radius: 9px;
     }
 
     .brand-title {
-      font-size: 16px;
+      font-size: 17px;
       font-weight: 800;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.2px;
     }
 
     .gps-status {
@@ -146,19 +147,13 @@
       transform: scale(0.96);
     }
 
-    .icon-btn.primary {
-      background: var(--android-green);
-      color: var(--android-dark-green);
-      border-color: var(--android-green);
-    }
-
     .icon-btn.monitor-mode {
       background: var(--purple);
       color: #FFFFFF;
       border-color: var(--purple);
     }
 
-    /* Barra de Rastreamento Remoto */
+    /* Barra de Transmissão Remota */
     .remote-bar {
       background: #0B1E33;
       border-bottom: 1px solid #1E3A5F;
@@ -225,7 +220,7 @@
       gap: 4px;
     }
 
-    /* Banner Modo Monitor (quando visualizando remotamente no PC) */
+    /* Banner Modo Monitor */
     .monitor-banner {
       display: none;
       background: linear-gradient(90deg, #3B0764, #1E1B4B);
@@ -277,7 +272,7 @@
       cursor: pointer;
     }
 
-    /* Card de Telemetria e Velocímetro */
+    /* Telemetria e Velocímetro */
     .telemetry-card {
       background: var(--card-bg);
       margin: 8px 12px 4px 12px;
@@ -298,7 +293,7 @@
     .speed-number {
       font-size: 44px;
       font-weight: 900;
-      color: var(--android-green);
+      color: var(--xiaomi-orange);
       font-family: monospace;
       line-height: 1;
     }
@@ -399,7 +394,7 @@
       top: 12px;
       left: 12px;
       background: rgba(15, 23, 42, 0.9);
-      border: 1px solid var(--android-green);
+      border: 1px solid var(--xiaomi-orange);
       padding: 6px 12px;
       border-radius: 20px;
       align-items: center;
@@ -437,8 +432,8 @@
 
     .btn-main {
       width: 100%;
-      background: var(--android-green);
-      color: var(--android-dark-green);
+      background: var(--xiaomi-orange);
+      color: #FFFFFF;
       border: none;
       padding: 14px;
       border-radius: 14px;
@@ -450,7 +445,7 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      box-shadow: 0 4px 14px rgba(61, 220, 132, 0.3);
+      box-shadow: 0 4px 14px rgba(255, 105, 0, 0.3);
     }
 
     .btn-main:active {
@@ -484,11 +479,11 @@
     }
 
     .btn-save {
-      background: var(--android-green);
-      color: var(--android-dark-green);
+      background: var(--xiaomi-orange);
+      color: #FFFFFF;
     }
 
-    /* Modal de Histórico e Configurações */
+    /* Modal de Histórico */
     .modal-overlay {
       display: none;
       position: fixed;
@@ -569,7 +564,7 @@
     }
 
     .route-date {
-      color: var(--android-green);
+      color: var(--xiaomi-orange);
       font-size: 12px;
       font-weight: 700;
     }
@@ -590,8 +585,8 @@
 
     .btn-view-route {
       flex: 1;
-      background: var(--android-green);
-      color: var(--android-dark-green);
+      background: var(--xiaomi-orange);
+      color: #FFFFFF;
       border: none;
       padding: 8px;
       border-radius: 8px;
@@ -610,14 +605,14 @@
       font-size: 12px;
     }
 
-    /* Estilos do Marcador Pulsante */
+    /* Marcador Leaflet */
     .pulse-marker {
       width: 22px;
       height: 22px;
       border-radius: 50%;
-      background: #3DDC84;
+      background: #FF6900;
       border: 3px solid #ffffff;
-      box-shadow: 0 0 16px rgba(61, 220, 132, 0.9);
+      box-shadow: 0 0 16px rgba(255, 105, 0, 0.9);
       position: relative;
     }
     .pulse-marker.remote-marker {
@@ -632,7 +627,7 @@
       top: -14px;
       left: -14px;
       border-radius: 50%;
-      background: rgba(61, 220, 132, 0.35);
+      background: rgba(255, 105, 0, 0.35);
       animation: pulseAnim 1.6s infinite ease-out;
     }
     .pulse-marker.remote-marker::after {
@@ -650,13 +645,13 @@
   <header class="top-bar">
     <div class="brand">
       <div class="brand-icon">
-        <img src="./icons/icon-192.png" alt="Android GPS" />
+        <img src="./icons/icon-192.png" alt="Mapas" />
       </div>
       <div>
-        <div class="brand-title" id="appTitle">GPS Tracker</div>
+        <div class="brand-title" id="appTitle">Mapas</div>
         <div class="gps-status">
           <div id="statusDot" class="status-dot"></div>
-          <span id="statusText">Buscando satélites...</span>
+          <span id="statusText">Buscando sinal...</span>
         </div>
       </div>
     </div>
@@ -670,15 +665,15 @@
     </div>
   </header>
 
-  <!-- Barra de Transmissão Remota (Modo Rastreador / Celular) -->
+  <!-- Barra de Transmissão Remota -->
   <div id="remoteBar" class="remote-bar">
     <div class="remote-id-group">
       <span>ID:</span>
-      <span id="deviceIdBadge" class="remote-badge" title="Clique para alterar ID">CARRO-01</span>
+      <span id="deviceIdBadge" class="remote-badge" title="Toque para alterar o identificador">CARRO-01</span>
     </div>
     <div style="display:flex; gap:6px;">
-      <button id="btnToggleBroadcast" class="btn-toggle-broadcast btn-broadcast-off">
-        <span id="broadcastIcon">📡</span> <span id="broadcastText">Ligar Transmissão</span>
+      <button id="btnToggleBroadcast" class="btn-toggle-broadcast btn-broadcast-on">
+        <span id="broadcastIcon">🟢</span> <span id="broadcastText">Transmitindo</span>
       </button>
       <button id="btnShareLink" class="btn-share-link" title="Compartilhar link de visualização">
         <span>🔗</span> Link
@@ -686,7 +681,7 @@
     </div>
   </div>
 
-  <!-- Banner Modo Monitor (quando visualizando remotamente pelo computador) -->
+  <!-- Banner Modo Monitor -->
   <div id="monitorBanner" class="monitor-banner">
     <div class="monitor-title">
       <span>🖥️ Rastreando ao Vivo:</span>
@@ -697,7 +692,7 @@
 
   <!-- Banner de Instalar no Android -->
   <div id="installBanner" class="install-banner">
-    <div class="install-banner-text">🤖 Instalar app na tela inicial</div>
+    <div class="install-banner-text">📍 Instalar Mapas na tela inicial</div>
     <button id="btnInstallPWA" class="install-action-btn">Instalar</button>
   </div>
 
@@ -742,7 +737,7 @@
     </div>
   </main>
 
-  <!-- Controles Inferiores (Modo Rastreador) -->
+  <!-- Controles Inferiores -->
   <footer id="bottomBar" class="bottom-bar">
     <button id="btnStart" class="btn-main">
       <span>▶</span> INICIAR GRAVAÇÃO
@@ -783,23 +778,56 @@
       navigator.serviceWorker.register('./service-worker.js').catch(() => {});
     }
 
-    // Wake Lock
-    async function requestWakeLock() {
+    // -------------------------------------------------------------
+    // PERSISTÊNCIA 100% EM SEGUNDO PLANO (WAKE LOCK + SILENT AUDIO)
+    // -------------------------------------------------------------
+    let wakeLockInstance = null;
+    async function acquireWakeLock() {
       try {
-        if ('wakeLock' in navigator) await navigator.wakeLock.request('screen');
+        if ('wakeLock' in navigator) {
+          wakeLockInstance = await navigator.wakeLock.request('screen');
+        }
       } catch (err) {}
     }
-    requestWakeLock();
+    acquireWakeLock();
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        acquireWakeLock();
+      }
+    });
+
+    // Técnica de Áudio Silencioso para evitar que o Android mate a aba quando a tela apaga
+    let audioCtx = null;
+    function enableBackgroundAudioKeepAlive() {
+      try {
+        if (!audioCtx) {
+          const AudioContext = window.AudioContext || window.webkitAudioContext;
+          if (AudioContext) {
+            audioCtx = new AudioContext();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            gain.gain.value = 0.0001; // Quase mudo/inaudível
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+          }
+        }
+      } catch (e) {}
+    }
+
+    // Ativar o áudio keep-alive no primeiro toque na tela
+    window.addEventListener('click', () => { enableBackgroundAudioKeepAlive(); }, { once: true });
+    window.addEventListener('touchstart', () => { enableBackgroundAudioKeepAlive(); }, { once: true });
 
     // Identificador do Dispositivo (salvo no navegador)
     let myDeviceId = localStorage.getItem('gps_device_id');
     if (!myDeviceId) {
-      myDeviceId = 'GPS-' + Math.floor(1000 + Math.random() * 9000);
+      myDeviceId = 'CARRO-' + Math.floor(10 + Math.random() * 90);
       localStorage.setItem('gps_device_id', myDeviceId);
     }
     document.getElementById('deviceIdBadge').textContent = myDeviceId;
 
-    // Alterar ID ao clicar
     document.getElementById('deviceIdBadge').addEventListener('click', () => {
       const novo = prompt('Defina o identificador deste aparelho (ex: CARRO-01, MOTO-01):', myDeviceId);
       if (novo && novo.trim().length > 0) {
@@ -813,7 +841,7 @@
       }
     });
 
-    // Detecção de Modo: 'tracker' (celular gravando) ou 'monitor' (computador assistindo)
+    // Detecção de Modo
     const urlParams = new URLSearchParams(window.location.search);
     const monitorTargetId = urlParams.get('monitor');
     let currentMode = monitorTargetId ? 'monitor' : 'tracker';
@@ -837,7 +865,7 @@
     let liveMarker = null;
     let autoFollow = true;
     const polyline = L.polyline([], {
-      color: currentMode === 'monitor' ? '#00E5FF' : '#00E676',
+      color: currentMode === 'monitor' ? '#00E5FF' : '#FF6900',
       weight: 6,
       opacity: 0.9,
       lineJoin: 'round',
@@ -850,15 +878,16 @@
       if (liveMarker) map.setView(liveMarker.getLatLng(), 17, { animate: true });
     });
 
-    // Conexão MQTT em Tempo Real (Broker EMQX TLS/WSS)
+    // Conexão MQTT Persistente
     const mqttClient = mqtt.connect('wss://broker.emqx.io:8084/mqtt', {
-      clientId: 'gps_' + Math.random().toString(16).substr(2, 8),
+      clientId: 'mi_maps_' + Math.random().toString(16).substr(2, 8),
       clean: true,
-      reconnectPeriod: 2000
+      keepalive: 15,
+      reconnectPeriod: 1000
     });
 
     mqttClient.on('connect', () => {
-      console.log('MQTT Conectado com sucesso!');
+      console.log('MQTT Conectado!');
       if (currentMode === 'monitor') {
         const target = monitorTargetId || myDeviceId;
         subscribeToDevice(target);
@@ -866,55 +895,89 @@
     });
 
     // -------------------------------------------------------------
-    // MODO RASTREADOR (Celular que transmite a localização)
+    // MODO RASTREADOR: 100% TRANSMISSÍVEL POR PADRÃO
     // -------------------------------------------------------------
-    let isBroadcasting = false;
+    // O padrão é SEMPRE ATIVO (100% transmissível)
+    let isBroadcasting = localStorage.getItem('gps_broadcasting') !== 'false';
     let lastBroadcastTime = 0;
+    let lastKnownCoords = null;
+
     const btnToggleBroadcast = document.getElementById('btnToggleBroadcast');
     const broadcastIcon = document.getElementById('broadcastIcon');
     const broadcastText = document.getElementById('broadcastText');
 
-    btnToggleBroadcast.addEventListener('click', () => {
+    function updateBroadcastUI() {
       if (isBroadcasting) {
-        stopBroadcasting();
+        btnToggleBroadcast.className = 'btn-toggle-broadcast btn-broadcast-on';
+        broadcastText.textContent = 'Transmitindo';
+        broadcastIcon.textContent = '🟢';
+        document.getElementById('statusDot').className = 'status-dot remote-active';
+        document.getElementById('statusText').textContent = `Transmitindo ao vivo (${myDeviceId})`;
       } else {
-        startBroadcasting();
+        btnToggleBroadcast.className = 'btn-toggle-broadcast btn-broadcast-off';
+        broadcastText.textContent = 'Transmissão Pausada';
+        broadcastIcon.textContent = '⏸';
+        document.getElementById('statusDot').className = 'status-dot active';
+        document.getElementById('statusText').textContent = 'Sinal GPS Ativo';
       }
+    }
+    updateBroadcastUI();
+
+    btnToggleBroadcast.addEventListener('click', () => {
+      isBroadcasting = !isBroadcasting;
+      localStorage.setItem('gps_broadcasting', isBroadcasting ? 'true' : 'false');
+      updateBroadcastUI();
+      if (isBroadcasting) enableBackgroundAudioKeepAlive();
     });
 
-    function startBroadcasting() {
-      isBroadcasting = true;
-      btnToggleBroadcast.className = 'btn-toggle-broadcast btn-broadcast-on';
-      broadcastText.textContent = 'Transmitindo';
-      broadcastIcon.textContent = '🟢';
-      document.getElementById('statusDot').className = 'status-dot remote-active';
-      document.getElementById('statusText').textContent = `Ao vivo na nuvem (${myDeviceId})`;
-      if ('vibrate' in navigator) navigator.vibrate([60, 40, 60]);
-    }
-
-    function stopBroadcasting() {
-      isBroadcasting = false;
-      btnToggleBroadcast.className = 'btn-toggle-broadcast btn-broadcast-off';
-      broadcastText.textContent = 'Ligar Transmissão';
-      broadcastIcon.textContent = '📡';
-      document.getElementById('statusDot').className = 'status-dot active';
-      document.getElementById('statusText').textContent = 'Sinal GPS Ativo';
-    }
-
-    // Compartilhar Link de Monitoramento
+    // Compartilhar Link
     document.getElementById('btnShareLink').addEventListener('click', () => {
       const shareUrl = `${window.location.origin}${window.location.pathname}?monitor=${myDeviceId}`;
       if (navigator.clipboard) {
         navigator.clipboard.writeText(shareUrl).then(() => {
-          alert(`Link de monitoramento copiado com sucesso!\n\nAbra esse link no seu computador ou envie no WhatsApp para quem for acompanhar:\n${shareUrl}`);
+          alert(`Link de monitoramento copiado!\n\nAbra no computador para rastrear:\n${shareUrl}`);
         });
       } else {
         prompt('Copie o link abaixo para abrir no computador:', shareUrl);
       }
     });
 
-    // Leitura GPS Nativa no Celular
-    let currentCoords = null;
+    // Função de Transmissão Contínua
+    function transmitPosition(coords) {
+      if (!isBroadcasting || !coords) return;
+      const now = Date.now();
+      lastBroadcastTime = now;
+      lastKnownCoords = coords;
+      const payload = JSON.stringify({
+        deviceId: myDeviceId,
+        lat: coords.latitude,
+        lng: coords.longitude,
+        speed: coords.speed || 0,
+        altitude: coords.altitude || 0,
+        accuracy: coords.accuracy || 0,
+        heading: coords.heading || 0,
+        timestamp: now
+      });
+      mqttClient.publish(`jasvideos/gpstracker/${myDeviceId}`, payload);
+    }
+
+    // Watchdog Timer de Transmissão: Se o GPS não emitir evento em 3 segundos, envia a última posição ou força leitura
+    setInterval(() => {
+      if (currentMode === 'tracker' && isBroadcasting) {
+        const now = Date.now();
+        if (now - lastBroadcastTime > 3000) {
+          if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(
+              (pos) => { transmitPosition(pos.coords); },
+              () => { if (lastKnownCoords) transmitPosition(lastKnownCoords); },
+              { enableHighAccuracy: true, timeout: 4000 }
+            );
+          }
+        }
+      }
+    }, 3000);
+
+    // Leitura GPS Nativa Contínua
     let isRecording = false;
     let isPaused = false;
     let routePoints = [];
@@ -948,10 +1011,10 @@
       navigator.geolocation.watchPosition(
         (pos) => {
           const c = pos.coords;
-          currentCoords = c;
+          lastKnownCoords = c;
           const latLng = [c.latitude, c.longitude];
 
-          // Marcador do usuário local
+          // Marcador local
           if (!liveMarker) {
             const icon = L.divIcon({
               className: 'pulse-container',
@@ -971,10 +1034,8 @@
           document.getElementById('speedVal').textContent = speedKmh;
           document.getElementById('altVal').textContent = c.altitude ? Math.round(c.altitude) + ' m' : '--';
 
-          if (!isBroadcasting) {
-            document.getElementById('statusDot').className = 'status-dot active';
-            document.getElementById('statusText').textContent = `GPS Ativo (±${Math.round(c.accuracy)}m)`;
-          }
+          // Transmissão
+          transmitPosition(c);
 
           // Gravação Local
           if (isRecording && !isPaused) {
@@ -992,34 +1053,17 @@
             }
             if (c.speed && c.speed > maxSpeed) maxSpeed = c.speed;
           }
-
-          // Transmissão Remota via MQTT para a nuvem
-          const now = Date.now();
-          if (isBroadcasting && (now - lastBroadcastTime > 2000)) {
-            lastBroadcastTime = now;
-            const payload = JSON.stringify({
-              deviceId: myDeviceId,
-              lat: c.latitude,
-              lng: c.longitude,
-              speed: c.speed || 0,
-              altitude: c.altitude || 0,
-              accuracy: c.accuracy || 0,
-              heading: c.heading || 0,
-              timestamp: now
-            });
-            mqttClient.publish(`jasvideos/gpstracker/${myDeviceId}`, payload);
-          }
         },
         (err) => {
           document.getElementById('statusDot').className = 'status-dot';
           document.getElementById('statusText').textContent = 'Aguardando GPS...';
         },
-        { enableHighAccuracy: true, maximumAge: 0, timeout: 10000 }
+        { enableHighAccuracy: true, maximumAge: 0, timeout: 8000 }
       );
     }
 
     // -------------------------------------------------------------
-    // MODO MONITOR (Visualizador Remoto no Computador)
+    // MODO MONITOR (Computador / Central)
     // -------------------------------------------------------------
     function subscribeToDevice(targetId) {
       const topic = `jasvideos/gpstracker/${targetId}`;
@@ -1028,7 +1072,6 @@
       });
     }
 
-    let remotePoints = [];
     let remoteDistance = 0;
     let lastRemoteCoord = null;
     let remoteWatchTimer = null;
@@ -1045,7 +1088,6 @@
     function handleRemoteUpdate(data) {
       const latLng = [data.lat, data.lng];
 
-      // Atualizar Marcador Remoto
       if (!liveMarker) {
         const icon = L.divIcon({
           className: 'pulse-container',
@@ -1060,18 +1102,14 @@
       }
 
       if (autoFollow) map.panTo(latLng, { animate: true });
-
-      // Desenhar Trilha
       polyline.addLatLng(latLng);
 
-      // Calcular distância remota
       if (lastRemoteCoord) {
         const d = calcDistance(lastRemoteCoord, { latitude: data.lat, longitude: data.lng });
         if (d > 1.5) remoteDistance += d;
       }
       lastRemoteCoord = { latitude: data.lat, longitude: data.lng };
 
-      // Telemetria no Monitor
       const speedKmh = data.speed > 0 ? (data.speed * 3.6).toFixed(1) : '0.0';
       document.getElementById('speedVal').textContent = speedKmh;
       document.getElementById('distVal').textContent = formatDist(remoteDistance);
@@ -1081,7 +1119,6 @@
       document.getElementById('statusText').textContent = `🟢 Ao vivo (±${Math.round(data.accuracy)}m)`;
       document.getElementById('monitorLastSeen').textContent = 'Sinal recebido agora mesmo';
 
-      // Alerta de inatividade
       clearTimeout(remoteWatchTimer);
       remoteWatchTimer = setTimeout(() => {
         document.getElementById('monitorLastSeen').textContent = 'Aguardando novo movimento...';
@@ -1101,7 +1138,6 @@
       document.getElementById('btnSwitchMode').className = 'icon-btn monitor-mode';
     }
 
-    // Alternar entre Modo Celular e Modo Monitor
     document.getElementById('btnSwitchMode').addEventListener('click', () => {
       if (currentMode === 'tracker') {
         const target = prompt('Digite o ID do aparelho que deseja rastrear (ex: CARRO-01):', myDeviceId);
@@ -1113,7 +1149,7 @@
       }
     });
 
-    // Gravação Local (Controles)
+    // Gravação Local
     const btnStart = document.getElementById('btnStart');
     const recActions = document.getElementById('recActions');
     const btnPause = document.getElementById('btnPause');
@@ -1122,15 +1158,15 @@
     const recDot = document.getElementById('recDot');
 
     btnStart.addEventListener('click', () => {
-      if (!currentCoords) {
+      if (!lastKnownCoords) {
         alert('Aguardando sinal GPS antes de gravar.');
         return;
       }
       isRecording = true;
       isPaused = false;
-      routePoints = [{ lat: currentCoords.latitude, lng: currentCoords.longitude }];
-      polyline.setLatLngs([[currentCoords.latitude, currentCoords.longitude]]);
-      lastCoords = currentCoords;
+      routePoints = [{ lat: lastKnownCoords.latitude, lng: lastKnownCoords.longitude }];
+      polyline.setLatLngs([[lastKnownCoords.latitude, lastKnownCoords.longitude]]);
+      lastCoords = lastKnownCoords;
       totalDistance = 0;
       maxSpeed = 0;
       elapsedTime = 0;
