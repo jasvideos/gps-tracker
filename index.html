@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>GPS Tracker Android</title>
+  
+  <!-- PWA Meta Tags -->
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#0F172A" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="GPS Tracker" />
+  <link rel="icon" type="image/png" href="./icons/favicon.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+  <style>
+    :root {
+      --bg-dark: #0F172A;
+      --card-bg: #1E293B;
+      --card-border: #334155;
+      --android-green: #3DDC84;
+      --android-dark-green: #0A2E1A;
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+      --danger: #EF4444;
+      --warning: #EAB308;
+      --blue: #0284C7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Barra Superior */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: var(--bg-dark);
+      border-bottom: 1px solid var(--card-border);
+      z-index: 1000;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      border: 1.5px solid var(--android-green);
+      background: rgba(61, 220, 132, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      overflow: hidden;
+    }
+
+    .brand-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .brand-title {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+
+    .gps-status {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--warning);
+      transition: background 0.3s;
+    }
+
+    .status-dot.active {
+      background: var(--android-green);
+      box-shadow: 0 0 8px var(--android-green);
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Banner de Instalação no Android */
+    .install-banner {
+      display: none;
+      background: linear-gradient(90deg, #164e63, #065f46);
+      padding: 10px 16px;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--android-green);
+      animation: slideDown 0.4s ease-out;
+      z-index: 1001;
+    }
+
+    @keyframes slideDown {
+      from { transform: translateY(-100%); }
+      to { transform: translateY(0); }
+    }
+
+    .install-banner-text {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .install-action-btn {
+      background: var(--android-green);
+      color: var(--android-dark-green);
+      border: none;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Card de Telemetria e Velocímetro */
+    .telemetry-card {
+      background: var(--card-bg);
+      margin: 10px 14px 6px 14px;
+      border-radius: 18px;
+      padding: 12px 16px;
+      border: 1px solid var(--card-border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .speed-display {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+    }
+
+    .speed-number {
+      font-size: 48px;
+      font-weight: 900;
+      color: var(--android-green);
+      font-family: monospace;
+      line-height: 1;
+    }
+
+    .speed-unit {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+    }
+
+    .metrics-row {
+      display: flex;
+      width: 100%;
+      justify-content: space-around;
+      align-items: center;
+      background: var(--bg-dark);
+      border-radius: 12px;
+      padding: 8px 10px;
+      margin-top: 8px;
+    }
+
+    .metric-col {
+      text-align: center;
+      flex: 1;
+    }
+
+    .metric-label {
+      font-size: 9px;
+      font-weight: 800;
+      color: var(--text-muted);
+      letter-spacing: 0.5px;
+      margin-bottom: 2px;
+    }
+
+    .metric-val {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .metric-sep {
+      width: 1px;
+      height: 22px;
+      background: var(--card-border);
+    }
+
+    /* Container do Mapa */
+    .map-container {
+      flex: 1;
+      position: relative;
+      margin: 6px 14px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--card-border);
+    }
+
+    #map {
+      width: 100%;
+      height: 100%;
+      background: #0f172a;
+    }
+
+    /* Controles Flutuantes do Mapa */
+    .map-controls {
+      position: absolute;
+      right: 12px;
+      top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 500;
+    }
+
+    .fab {
+      width: 42px;
+      height: 42px;
+      border-radius: 21px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    }
+
+    .fab:active {
+      transform: scale(0.92);
+    }
+
+    /* Pill de gravação */
+    .rec-pill {
+      display: none;
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--android-green);
+      padding: 6px 12px;
+      border-radius: 20px;
+      align-items: center;
+      gap: 8px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      z-index: 500;
+    }
+
+    .rec-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--danger);
+      animation: blink 1s infinite alternate;
+    }
+
+    .rec-dot.paused {
+      background: var(--warning);
+      animation: none;
+    }
+
+    @keyframes blink {
+      0% { opacity: 0.3; }
+      100% { opacity: 1; }
+    }
+
+    /* Barra Inferior de Ações */
+    .bottom-bar {
+      padding: 12px 14px;
+      background: var(--bg-dark);
+      z-index: 1000;
+    }
+
+    .btn-main {
+      width: 100%;
+      background: var(--android-green);
+      color: var(--android-dark-green);
+      border: none;
+      padding: 15px;
+      border-radius: 16px;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 14px rgba(61, 220, 132, 0.3);
+    }
+
+    .btn-main:active {
+      transform: scale(0.98);
+    }
+
+    .rec-actions {
+      display: none;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .btn-sub {
+      flex: 1;
+      padding: 14px;
+      border-radius: 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+    }
+
+    .btn-pause {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+    }
+
+    .btn-save {
+      background: var(--android-green);
+      color: var(--android-dark-green);
+    }
+
+    /* Modal de Histórico */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.8);
+      z-index: 2000;
+      align-items: flex-end;
+    }
+
+    .modal-box {
+      background: var(--bg-dark);
+      width: 100%;
+      max-height: 85vh;
+      border-top-left-radius: 24px;
+      border-top-right-radius: 24px;
+      border-top: 1px solid var(--card-border);
+      display: flex;
+      flex-direction: column;
+      animation: slideUp 0.3s ease-out;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .modal-close {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+      width: 32px;
+      height: 32px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .modal-body {
+      padding: 16px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .empty-history {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-muted);
+    }
+
+    .route-item {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .route-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .route-date {
+      color: var(--android-green);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .route-grid {
+      display: flex;
+      justify-content: space-around;
+      background: var(--bg-dark);
+      padding: 8px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    .route-buttons {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-view-route {
+      flex: 1;
+      background: var(--android-green);
+      color: var(--android-dark-green);
+      border: none;
+      padding: 8px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .btn-del-route {
+      background: #334155;
+      color: var(--text-main);
+      border: none;
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    /* Estilos do marcador Leaflet */
+    .pulse-marker {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #3DDC84;
+      border: 3px solid #ffffff;
+      box-shadow: 0 0 16px rgba(61, 220, 132, 0.9);
+      position: relative;
+    }
+    .pulse-marker::after {
+      content: "";
+      position: absolute;
+      width: 44px;
+      height: 44px;
+      top: -14px;
+      left: -14px;
+      border-radius: 50%;
+      background: rgba(61, 220, 132, 0.35);
+      animation: pulseAnim 1.6s infinite ease-out;
+    }
+    @keyframes pulseAnim {
+      0% { transform: scale(0.4); opacity: 1; }
+      100% { transform: scale(1.6); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra Superior -->
+  <header class="top-bar">
+    <div class="brand">
+      <div class="brand-icon">
+        <img src="./icons/icon-192.png" alt="Android GPS" />
+      </div>
+      <div>
+        <div class="brand-title">GPS Tracker</div>
+        <div class="gps-status">
+          <div id="statusDot" class="status-dot"></div>
+          <span id="statusText">Buscando satélites...</span>
+        </div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" id="btnOpenHistory">
+        <span>📋</span> Rotas
+      </button>
+    </div>
+  </header>
+
+  <!-- Banner de Instalar no Android -->
+  <div id="installBanner" class="install-banner">
+    <div class="install-banner-text">🤖 Instalar app na tela inicial</div>
+    <button id="btnInstallPWA" class="install-action-btn">Instalar</button>
+  </div>
+
+  <!-- Telemetria e Velocímetro -->
+  <section class="telemetry-card">
+    <div class="speed-display">
+      <div id="speedVal" class="speed-number">0.0</div>
+      <div class="speed-unit">KM/H</div>
+    </div>
+    <div class="metrics-row">
+      <div class="metric-col">
+        <div class="metric-label">DISTÂNCIA</div>
+        <div id="distVal" class="metric-val">0 m</div>
+      </div>
+      <div class="metric-sep"></div>
+      <div class="metric-col">
+        <div class="metric-label">TEMPO</div>
+        <div id="timerVal" class="metric-val">00:00</div>
+      </div>
+      <div class="metric-sep"></div>
+      <div class="metric-col">
+        <div class="metric-label">ALTITUDE</div>
+        <div id="altVal" class="metric-val">--</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mapa -->
+  <main class="map-container">
+    <div id="map"></div>
+
+    <!-- Botões Flutuantes -->
+    <div class="map-controls">
+      <button class="fab" id="btnCenter" title="Centralizar">🎯</button>
+      <button class="fab" id="btnLayer" title="Mudar Camada">🗺️</button>
+    </div>
+
+    <!-- Badge de Gravação -->
+    <div id="recPill" class="rec-pill">
+      <div id="recDot" class="rec-dot"></div>
+      <span id="recText">GRAVANDO GPS</span>
+    </div>
+  </main>
+
+  <!-- Controles Inferiores -->
+  <footer class="bottom-bar">
+    <button id="btnStart" class="btn-main">
+      <span>▶</span> INICIAR GRAVAÇÃO
+    </button>
+    
+    <div id="recActions" class="rec-actions">
+      <button id="btnPause" class="btn-sub btn-pause">
+        <span id="pauseIcon">⏸</span> <span id="pauseText">Pausar</span>
+      </button>
+      <button id="btnSave" class="btn-sub btn-save">
+        <span>💾</span> Salvar Rota
+      </button>
+    </div>
+  </footer>
+
+  <!-- Modal de Histórico -->
+  <div id="modalHistory" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title">Histórico de Rotas</div>
+          <small id="historyCount" style="color:var(--text-muted);">0 trajetos salvos</small>
+        </div>
+        <button id="btnCloseModal" class="modal-close">✕</button>
+      </div>
+      <div id="historyList" class="modal-body">
+        <!-- Itens preenchidos via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <script>
+    // Registro do Service Worker para PWA
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./service-worker.js').catch(() => {});
+    }
+
+    // Gerenciamento da Instalação do PWA
+    let deferredPrompt = null;
+    const installBanner = document.getElementById('installBanner');
+    const btnInstallPWA = document.getElementById('btnInstallPWA');
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installBanner.style.display = 'flex';
+    });
+
+    btnInstallPWA.addEventListener('click', async () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const { outcome } = await deferredPrompt.userChoice;
+        if (outcome === 'accepted') {
+          installBanner.style.display = 'none';
+        }
+        deferredPrompt = null;
+      }
+    });
+
+    // Manter a tela ligada durante uso do GPS (Screen Wake Lock)
+    async function requestWakeLock() {
+      try {
+        if ('wakeLock' in navigator) {
+          await navigator.wakeLock.request('screen');
+        }
+      } catch (err) {}
+    }
+    requestWakeLock();
+
+    // Leaflet Map Setup
+    const map = L.map('map', {
+      zoomControl: false,
+      attributionControl: false
+    }).setView([-23.5505, -46.6333], 15);
+
+    const streetLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 });
+    const satLayer = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19 });
+    const darkLayer = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', { maxZoom: 19 });
+
+    streetLayer.addTo(map);
+    let currentLayerIndex = 0;
+    const layers = [
+      { layer: streetLayer, icon: '🗺️' },
+      { layer: satLayer, icon: '🛰️' },
+      { layer: darkLayer, icon: '🌙' }
+    ];
+
+    document.getElementById('btnLayer').addEventListener('click', () => {
+      map.removeLayer(layers[currentLayerIndex].layer);
+      currentLayerIndex = (currentLayerIndex + 1) % layers.length;
+      layers[currentLayerIndex].layer.addTo(map);
+      document.getElementById('btnLayer').textContent = layers[currentLayerIndex].icon;
+    });
+
+    let userMarker = null;
+    let autoFollow = true;
+    const polyline = L.polyline([], {
+      color: '#00E676',
+      weight: 6,
+      opacity: 0.9,
+      lineJoin: 'round',
+      lineCap: 'round'
+    }).addTo(map);
+
+    map.on('dragstart', () => { autoFollow = false; });
+
+    document.getElementById('btnCenter').addEventListener('click', () => {
+      autoFollow = true;
+      if (userMarker) {
+        map.setView(userMarker.getLatLng(), 17, { animate: true });
+      }
+    });
+
+    // Estado da Gravação
+    let isRecording = false;
+    let isPaused = false;
+    let routePoints = [];
+    let totalDistance = 0; // metros
+    let maxSpeed = 0; // m/s
+    let elapsedTime = 0; // segundos
+    let timerInterval = null;
+    let lastCoords = null;
+    let currentCoords = null;
+
+    // Cálculo Haversine
+    function calcDistance(c1, c2) {
+      const R = 6371e3;
+      const dLat = (c2.latitude - c1.latitude) * Math.PI / 180;
+      const dLon = (c2.longitude - c1.longitude) * Math.PI / 180;
+      const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                Math.cos(c1.latitude * Math.PI / 180) * Math.cos(c2.latitude * Math.PI / 180) *
+                Math.sin(dLon / 2) * Math.sin(dLon / 2);
+      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      return R * c;
+    }
+
+    function formatDistance(m) {
+      return m < 1000 ? Math.round(m) + ' m' : (m / 1000).toFixed(2) + ' km';
+    }
+
+    function formatTime(s) {
+      const m = Math.floor(s / 60);
+      const sec = s % 60;
+      return (m < 10 ? '0' + m : m) + ':' + (sec < 10 ? '0' + sec : sec);
+    }
+
+    // Rastreamento Contínuo com Geolocation API
+    if ('geolocation' in navigator) {
+      navigator.geolocation.watchPosition(
+        (position) => {
+          const coords = position.coords;
+          currentCoords = coords;
+
+          // Atualizar Status
+          document.getElementById('statusDot').classList.add('active');
+          document.getElementById('statusText').textContent = `GPS Ativo (±${Math.round(coords.accuracy)}m)`;
+
+          // Atualizar Marcador no Mapa
+          const latLng = [coords.latitude, coords.longitude];
+          if (!userMarker) {
+            const icon = L.divIcon({
+              className: 'pulse-container',
+              html: '<div class="pulse-marker"></div>',
+              iconSize: [22, 22],
+              iconAnchor: [11, 11]
+            });
+            userMarker = L.marker(latLng, { icon: icon }).addTo(map);
+            map.setView(latLng, 16);
+          } else {
+            userMarker.setLatLng(latLng);
+          }
+
+          if (autoFollow) {
+            map.panTo(latLng, { animate: true });
+          }
+
+          // Velocidade (m/s -> km/h)
+          const speedKmh = coords.speed && coords.speed > 0 ? (coords.speed * 3.6).toFixed(1) : '0.0';
+          document.getElementById('speedVal').textContent = speedKmh;
+
+          // Altitude
+          document.getElementById('altVal').textContent = coords.altitude ? Math.round(coords.altitude) + ' m' : '--';
+
+          // Gravação Ativa
+          if (isRecording && !isPaused) {
+            if (lastCoords) {
+              const dist = calcDistance(lastCoords, coords);
+              if (dist > 1.5) { // Filtrar micro trepidações
+                totalDistance += dist;
+                lastCoords = coords;
+                routePoints.push({ lat: coords.latitude, lng: coords.longitude });
+                polyline.addLatLng(latLng);
+                document.getElementById('distVal').textContent = formatDistance(totalDistance);
+              }
+            } else {
+              lastCoords = coords;
+              routePoints.push({ lat: coords.latitude, lng: coords.longitude });
+              polyline.addLatLng(latLng);
+            }
+
+            if (coords.speed && coords.speed > maxSpeed) {
+              maxSpeed = coords.speed;
+            }
+          }
+        },
+        (error) => {
+          document.getElementById('statusDot').classList.remove('active');
+          document.getElementById('statusText').textContent = 'Aguardando GPS...';
+        },
+        {
+          enableHighAccuracy: true,
+          maximumAge: 0,
+          timeout: 10000
+        }
+      );
+    } else {
+      alert('Geolocalização não suportada neste dispositivo.');
+    }
+
+    // Controles de Gravação
+    const btnStart = document.getElementById('btnStart');
+    const recActions = document.getElementById('recActions');
+    const btnPause = document.getElementById('btnPause');
+    const btnSave = document.getElementById('btnSave');
+    const recPill = document.getElementById('recPill');
+    const recDot = document.getElementById('recDot');
+    const pauseText = document.getElementById('pauseText');
+    const pauseIcon = document.getElementById('pauseIcon');
+
+    btnStart.addEventListener('click', () => {
+      if (!currentCoords) {
+        alert('Aguardando sinal GPS antes de iniciar.');
+        return;
+      }
+      isRecording = true;
+      isPaused = false;
+      routePoints = [{ lat: currentCoords.latitude, lng: currentCoords.longitude }];
+      polyline.setLatLngs([[currentCoords.latitude, currentCoords.longitude]]);
+      lastCoords = currentCoords;
+      totalDistance = 0;
+      maxSpeed = 0;
+      elapsedTime = 0;
+
+      document.getElementById('distVal').textContent = '0 m';
+      document.getElementById('timerVal').textContent = '00:00';
+
+      btnStart.style.display = 'none';
+      recActions.style.display = 'flex';
+      recPill.style.display = 'flex';
+
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        elapsedTime++;
+        document.getElementById('timerVal').textContent = formatTime(elapsedTime);
+      }, 1000);
+
+      if ('vibrate' in navigator) navigator.vibrate([80, 50, 80]);
+    });
+
+    btnPause.addEventListener('click', () => {
+      isPaused = !isPaused;
+      if (isPaused) {
+        recDot.classList.add('paused');
+        document.getElementById('recText').textContent = 'GRAVAÇÃO PAUSADA';
+        pauseText.textContent = 'Continuar';
+        pauseIcon.textContent = '▶';
+      } else {
+        recDot.classList.remove('paused');
+        document.getElementById('recText').textContent = 'GRAVANDO GPS';
+        pauseText.textContent = 'Pausar';
+        pauseIcon.textContent = '⏸';
+      }
+    });
+
+    btnSave.addEventListener('click', () => {
+      if (routePoints.length < 2) {
+        if (confirm('Trajeto muito curto. Deseja descartar?')) {
+          resetRecording();
+        }
+        return;
+      }
+
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('pt-BR') + ' ' + now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+
+      const newRoute = {
+        id: Date.now().toString(),
+        date: dateStr,
+        distance: totalDistance,
+        duration: elapsedTime,
+        maxSpeed: maxSpeed,
+        points: routePoints
+      };
+
+      const routes = JSON.parse(localStorage.getItem('gps_routes') || '[]');
+      routes.unshift(newRoute);
+      localStorage.setItem('gps_routes', JSON.stringify(routes));
+
+      alert(`🏁 Rota salva com sucesso!\nDistância: ${formatDistance(totalDistance)}\nTempo: ${formatTime(elapsedTime)}`);
+      resetRecording();
+    });
+
+    function resetRecording() {
+      isRecording = false;
+      isPaused = false;
+      clearInterval(timerInterval);
+      btnStart.style.display = 'flex';
+      recActions.style.display = 'none';
+      recPill.style.display = 'none';
+      polyline.setLatLngs([]);
+    }
+
+    // Modal de Histórico
+    const modalHistory = document.getElementById('modalHistory');
+    const historyList = document.getElementById('historyList');
+
+    document.getElementById('btnOpenHistory').addEventListener('click', () => {
+      renderHistory();
+      modalHistory.style.display = 'flex';
+    });
+
+    document.getElementById('btnCloseModal').addEventListener('click', () => {
+      modalHistory.style.display = 'none';
+    });
+
+    function renderHistory() {
+      const routes = JSON.parse(localStorage.getItem('gps_routes') || '[]');
+      document.getElementById('historyCount').textContent = `${routes.length} trajeto(s) salvo(s)`;
+
+      if (routes.length === 0) {
+        historyList.innerHTML = `
+          <div class="empty-history">
+            <div style="font-size:36px;margin-bottom:8px;">📍</div>
+            <div style="font-weight:700;margin-bottom:4px;">Nenhuma rota gravada</div>
+            <p style="font-size:12px;">Grave um trajeto e clique em Salvar para vê-lo aqui.</p>
+          </div>
+        `;
+        return;
+      }
+
+      historyList.innerHTML = routes.map((r) => `
+        <div class="route-item">
+          <div class="route-header">
+            <span class="route-date">🗓️ ${r.date}</span>
+            <small style="color:var(--text-muted);font-size:11px;">${r.points.length} pontos</small>
+          </div>
+          <div class="route-grid">
+            <div style="text-align:center;">
+              <small style="font-size:10px;color:var(--text-muted);">DISTÂNCIA</small>
+              <div style="font-weight:700;font-size:13px;">${formatDistance(r.distance)}</div>
+            </div>
+            <div style="text-align:center;">
+              <small style="font-size:10px;color:var(--text-muted);">DURAÇÃO</small>
+              <div style="font-weight:700;font-size:13px;">${formatTime(r.duration)}</div>
+            </div>
+            <div style="text-align:center;">
+              <small style="font-size:10px;color:var(--text-muted);">VEL. MÁX</small>
+              <div style="font-weight:700;font-size:13px;">${(r.maxSpeed * 3.6).toFixed(1)} km/h</div>
+            </div>
+          </div>
+          <div class="route-buttons">
+            <button class="btn-view-route" onclick="viewRoute('${r.id}')">🗺️ Ver no Mapa</button>
+            <button class="btn-del-route" onclick="deleteRoute('${r.id}')">🗑️</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    window.viewRoute = function(id) {
+      const routes = JSON.parse(localStorage.getItem('gps_routes') || '[]');
+      const target = routes.find(r => r.id === id);
+      if (target && target.points.length > 0) {
+        const latLngs = target.points.map(p => [p.lat, p.lng]);
+        polyline.setLatLngs(latLngs);
+        map.fitBounds(polyline.getBounds(), { padding: [40, 40] });
+        modalHistory.style.display = 'none';
+      }
+    };
+
+    window.deleteRoute = function(id) {
+      if (confirm('Deseja excluir esta rota?')) {
+        let routes = JSON.parse(localStorage.getItem('gps_routes') || '[]');
+        routes = routes.filter(r => r.id !== id);
+        localStorage.setItem('gps_routes', JSON.stringify(routes));
+        renderHistory();
+      }
+    };
+  </script>
+</body>
+</html>
